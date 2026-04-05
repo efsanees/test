@@ -1,0 +1,19 @@
+name: unknown-project
+
+on: [push]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+      - name: Build and test
+        run: |
+          make build
+          make test
+      - name: Trivy scan
+        uses: aquasec/trivy-action@v1.4.0
+        with:
+          severity: CRITICAL, HIGH
+          format: JSON
